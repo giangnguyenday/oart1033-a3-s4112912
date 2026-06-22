@@ -1,0 +1,397 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: url('../cursor/cursor.png'), auto !important;
+}
+
+*, *:hover, *:active, *:focus {
+    cursor: url('../cursor/cursor.png'), auto !important;
+}
+
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: var(--Linear, linear-gradient(180deg, #CCADFF 0%, #45E0DD 25%, #FFF 50%, #45E0DD 75%, #CCADFF 100%));}
+
+
+#hangdia {
+    transform: scale(1.25);
+    display: block;
+    position: absolute;
+    top: 39%;
+    left: 36%;
+
+    animation: divotrong 1.5s 1 alternate ease-out;
+}
+
+@keyframes divotrong {
+    0% {
+        left: 0%;
+    }
+    75% {
+        left:40%;
+    }
+    100% {
+        left: 36%;
+    }
+}
+
+
+
+#con {
+    transform: scale(1.2);
+    display:block;
+    position:absolute;
+    top:48%;
+    left:44%;
+
+    animation: con 1.2s ease-in-out forwards;
+}
+
+@keyframes con {
+    0% {
+        top:48%;
+        left:100%;
+    }
+    50% {
+        top:48%;
+        left:48%;
+    }
+    75% {
+        top:48%;
+        left:48%; 
+    }
+    100%{
+        top:48%;
+        left:44%;
+    }
+}
+#con:hover {
+    transform: scale(1.2) rotate(-15deg);
+}
+
+#bo {
+    transform: scale(1.2);
+    display:block;
+    position:absolute;
+    top:47.5%;
+    left:57.5%;
+
+    animation: bo 1.19s ease-in-out forwards;
+}
+
+@keyframes bo {
+    0% {
+        top:47.5%;
+    left:125%;
+    }
+   
+    100% {
+        top:47.5%;
+    left:57.5%;
+    }
+}
+
+#bo:hover {
+    transform: scale(1.2) rotate(15deg);
+
+}
+
+#conbo {
+    transform: scale(0.3);
+    display:block;
+    position:absolute;
+    top:-23%;
+    left:43.5%;
+
+    animation: bobo2 1s ease-in-out forwards;
+}
+
+@keyframes bobo2 {
+    0% {
+        top:100%;
+    }
+    100% {
+        top:-21%;
+    }
+}
+
+
+
+#bohong {
+    transform: scale(0.3);
+    display:block;
+    position:absolute;
+    top:21%;
+    left:18%;
+
+    animation: bobo1 1s ease-in-out forwards;
+}
+
+@keyframes bobo1 {
+    0% {
+        top:70%;
+    }
+    100% {
+        top:21%;
+    }
+}
+
+
+#diahong {
+    transform: scale(0.28);
+    display: block;
+    position: absolute;
+    top: 3%;
+    left: 0%;
+    z-index: -1;
+
+    animation:
+        diahong-move 1.5s forwards ease-in-out,
+        diahong-spin 3s 1s infinite linear;
+}
+
+@keyframes diahong-move {
+    0% {
+        left: -30%;
+        transform: scale(0.28) rotate(120deg);
+    }
+
+    80% {
+        left: 46%;
+        transform: scale(0.28) rotate(120deg);
+    }
+
+    100% {
+        left: 42%;
+        transform: scale(0.28) rotate(120deg);
+    }
+}
+
+@keyframes diahong-spin {
+    from {
+        transform: scale(0.28) rotate(120deg);
+    }
+
+    to {
+        transform: scale(0.28) rotate(480deg);
+    }
+}
+
+#diahong:hover {
+    animation-play-state: paused;
+}
+
+#diatim {
+    transform: scale(0.3);
+    display:block;
+    position:absolute;
+    top:20.5%;
+    left:-30%;
+    z-index: -1;
+
+    animation:
+        diatim-move 1.5s forwards ease-in-out,
+        diatim-spin 3s 1s infinite linear;
+}
+
+@keyframes diatim-move {
+    0% {
+        left: -30%;
+        transform: scale(0.3) rotate(120deg);
+    }
+
+    80% {
+        left: 14.5%;
+        transform: scale(0.3) rotate(120deg);
+    }
+
+    100% {
+        left: 10.5%;
+        transform: scale(0.3) rotate(120deg);
+    }
+}
+
+@keyframes diatim-spin {
+    from {
+        transform: scale(0.3) rotate(120deg);
+    }
+
+    to {
+        transform: scale(0.3) rotate(480deg);
+    }
+}
+
+#diahong:hover,
+#diatim:hover {
+    animation-play-state: paused;
+}
+
+.banner {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+#banner-top {
+    top: 0;
+
+}
+
+#banner-bot {
+    bottom: 0;
+
+}
+
+.banner-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 8s linear infinite;
+}
+
+.banner-track img {
+    width: 100vw;
+    flex-shrink: 0;
+}
+
+.banner-track.reverse {
+    animation-direction: reverse;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0) ;
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+
+#bonghoaduynhat {
+    transform: scale(0.5) rotate(-20deg);
+    display:block;
+    position:absolute;
+    top:56.5%;
+    left:23.6%;
+
+
+    animation: bonghoaduynhat 1.1s ease-in-out forwards;
+}
+
+
+@keyframes bonghoaduynhat {
+    from {
+        top:100%;
+        left:23.6%;
+    }
+    to {
+        top:56.5%;
+        left:23.6%;
+    }
+}
+
+
+#bonghoathuhai {
+    transform: scale(0.5) rotate(10deg);
+    display:block;
+    position:absolute;
+    top:15%;
+    left:60%;
+animation: bonghoathuhai 1.1s ease-in-out forwards;
+}
+
+
+@keyframes bonghoathuhai {
+    from {
+        top:-10%;
+        left-:23.6%;
+    }
+    to {
+        top:15%;
+    left:60%;
+    }
+}
+
+
+#button {
+    width: 85px;
+    height: 40px;
+    position: absolute;
+    top: 60vh;
+    left: 57vw;
+    border-radius: 18px;
+    border: 1px solid #ffffff;
+    background: #FFF;
+    filter: blur(2px);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    animation: button 1.4s ease-in forwards;
+}
+
+@keyframes button {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+
+#button:hover {
+    transform: rotate(10deg);
+    filter: none;
+}
+
+#bobutton {
+    height: 150%;
+    width: auto;
+    transform: rotate(90deg);
+    filter: none;
+}
+
+#bobutton:hover{
+    filter:none;
+}
+
+#music-btn {
+    position: fixed;
+    bottom: 40px;
+    left: 16px;
+    z-index: 100;
+    width: 52px;
+    height: 52px;
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: url('../cursor/cursor.png'), pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#music-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+#music-btn.playing img {
+    animation: music-spin 3s linear infinite;
+}
+
+@keyframes music-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}

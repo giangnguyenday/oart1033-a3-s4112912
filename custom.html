@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hãng Đĩa Con Bọ</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="bo-1/bọ-1.png">
+    <link rel="stylesheet" href="custom.css">
+    <script src="https://cdn.jsdelivr.net/npm/p5@2.2.2/lib/p5.min.js"></script>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+
+        <a href="index.html" class="nav-cell" id="nav-home">Trang Chủ</a>
+        <a href="custom.html" class="nav-cell" id="nav-cd">CD</a>
+        <a href="register.html" class="nav-cell" id="nav-register">Đăng Ký</a>
+        <a href="gallery.html" class="nav-cell" id="nav-gallery">Gallery</a>
+        <div class="nav-cell" id="nav-right"><img id="nav-dot" src="savebutton.png"><span id="nav-label"> Hướng Dẫn</span></div>
+
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+    </nav>
+
+    <div id="main">
+
+        <div id="banner-top" class="banner">
+            <div class="banner-track">
+                <img src="assets/banner.png">
+                <img src="assets/banner.png">
+            </div>
+        </div>
+
+        <div id="banner-bot" class="banner">
+            <div class="banner-track reverse">
+                <img src="assets/banner.png">
+                <img src="assets/banner.png">
+            </div>
+        </div>
+
+        <div id="left-panel">
+            <div id="swatch-list">
+                <div class="swatch" id="swatch-1"></div>
+                <div class="swatch" id="swatch-2"></div>
+                <div class="swatch" id="swatch-3"></div>
+                <div class="swatch" id="swatch-4"></div>
+                <div class="swatch" id="swatch-5"></div>
+                <div class="swatch" id="swatch-6"></div>
+                <div class="swatch" id="swatch-7"></div>
+                <div class="swatch" id="swatch-8"></div>
+            </div>
+        </div>
+
+        <div class="sep-col" id="sep-col-1"></div>
+
+        <div id="mid-panel">
+
+            <div class="row" id="row-pattern">
+                <div class="pattern-col" data-border="0" data-scale="1.9">
+                    <button class="arrow">&#8592;</button>
+                    <div class="item pattern-item">
+                        <img class="border-preview" src="border/border-1.png">
+                    </div>
+                    <button class="arrow">&#8594;</button>
+                </div>
+                <div class="pattern-col" data-border="0" data-scale="1.9" data-thin="true">
+                    <button class="arrow">&#8592;</button>
+                    <div class="item pattern-item">
+                        <img class="border-preview" src="thin-border/thinner-border1.png">
+                    </div>
+                    <button class="arrow">&#8594;</button>
+                </div>
+            </div>
+
+            <div class="row" id="row-bug">
+                <button class="arrow" id="bug-prev">&#8592;</button>
+                <div class="row-items" id="bug-items">
+                    <div class="item bug-item" data-page="0"><img src="bo-1/bọ-1.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="0"><img src="bo-1/bọ-2.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="0"><img src="bo-1/bọ-3.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="0"><img src="bo-1/bọ-4.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="1" style="display:none"><img src="bo-1/bọ-2-1.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="1" style="display:none"><img src="bo-1/bọ-2-2.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="1" style="display:none"><img src="bo-1/bọ-2-3.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="1" style="display:none"><img src="bo-1/bọ-2-4.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="2" style="display:none"><img src="bo-1/bọ-3-1.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="2" style="display:none"><img src="bo-1/bọ-3-2.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="2" style="display:none"><img src="bo-1/bọ-3-3.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="2" style="display:none"><img src="bo-1/bọ-3-4.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="3" style="display:none"><img src="bo-1/bọ-4-1.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="3" style="display:none"><img src="bo-1/bọ-4-2.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="3" style="display:none"><img src="bo-1/bọ-4-3.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="3" style="display:none"><img src="bo-1/bọ-4-4.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="4" style="display:none"><img src="bo-1/bọ-5-1.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="4" style="display:none"><img src="bo-1/bọ-5-2.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="4" style="display:none"><img src="bo-1/bọ-5-3.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="4" style="display:none"><img src="bo-1/bọ-5-4.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="5" style="display:none"><img src="bo-1/bọ-6-1.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="5" style="display:none"><img src="bo-1/bọ-6-2.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="5" style="display:none"><img src="bo-1/bọ-6-3.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="5" style="display:none"><img src="bo-1/bọ-6-4.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="6" style="display:none"><img src="bo-1/bọ-7-1.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="6" style="display:none"><img src="bo-1/bọ-7-2.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="6" style="display:none"><img src="bo-1/bọ-7-3.png" crossorigin="anonymous"></div>
+                    <div class="item bug-item" data-page="6" style="display:none"><img src="bo-1/bọ-7-4.png" crossorigin="anonymous"></div>
+                </div>
+                <button class="arrow" id="bug-next">&#8594;</button>
+            </div>
+
+            <div class="row" id="row-flower">
+                <button class="arrow" id="flower-prev">&#8592;</button>
+                <div class="row-items" id="flower-items">
+                    <div class="item flower-item" data-page="0"><img src="flower/flower-svg.svg" crossorigin="anonymous"></div>
+                    <div class="item flower-item" data-page="0"><img src="flower/flower-svg2.svg" crossorigin="anonymous"></div>
+                    <div class="item flower-item" data-page="0"><img src="flower/flower-svg3.svg" crossorigin="anonymous"></div>
+                    <div class="item flower-item" data-page="0"><img src="flower/flower-svg4.svg" crossorigin="anonymous"></div>
+                    <div class="item flower-item" data-page="1" style="display:none"><img src="flower/flower-svg5.svg" crossorigin="anonymous"></div>
+                    <div class="item flower-item" data-page="1" style="display:none"><img src="flower/flower-svg6.svg" crossorigin="anonymous"></div>
+                    <div class="item flower-item" data-page="1" style="display:none"><img src="flower/flower-svg7.svg" crossorigin="anonymous"></div>
+                    <div class="item flower-item" data-page="1" style="display:none"><img src="flower/flower-svg8.svg" crossorigin="anonymous"></div>
+                </div>
+                <button class="arrow" id="flower-next">&#8594;</button>
+            </div>
+
+        </div>
+
+        <div class="sep-col" id="sep-col-2"></div>
+
+        <div id="right-panel">
+            <div id="row-layout">
+                <button class="layout-btn" id="layout-btn-1">Layout 1</button>
+                <button class="layout-btn active" id="layout-btn-2">Layout 2</button>
+                <button class="layout-btn" id="layout-btn-3">Layout 3</button>
+            </div>
+            <div id="cd-canvas"></div>
+        </div>
+
+    </div>
+
+    <footer id="footer">
+        <button id="music-btn" title="Nhạc nền"><img src="music-btn/music-btn.png" alt="music"></button>
+        <span id="footer-text">Lưu Ý: Sản Phẩm không có giá trị thương mại. Tất cả phục vụ mục đích mang lại niềm vui cho Quý Khách!</span>
+        <button id="save-gallery-btn">Đăng Kí Đĩa Chính Chủ</button>
+        <button id="footer-btn" onclick="location.href='gallery.html'">&#8594;</button>
+    </footer>
+
+    <audio id="bg-music" src="music/cangacmuahe.wav" loop></audio>
+    <audio id="click-sound" src="music/clicksound.wav"></audio>
+    <script>
+        var clickSnd = document.getElementById('click-sound');
+        document.addEventListener('mousedown', function () {
+            var s = clickSnd.cloneNode();
+            s.volume = 0.5;
+            s.play();
+        });
+    </script>
+
+    <div id="huong-dan-overlay">
+        <div id="huong-dan-box">
+            <h2>Hướng dẫn sử dụng</h2>
+            <ol>
+                <li>Tạo chiếc đĩa CD mang đậm dấu ấn của riêng bạn bằng cách chọn và bấm vào những gì bạn thích!</li>
+                <li>Nhấn vào cái đĩa để lưu hình CD riêng của bạn</li>
+                <li>Hãy Đăng Kí Đĩa Chính Chủ và khám phá Đĩa của những người khác!</li>
+            </ol>
+        </div>
+    </div>
+
+    <script src="sketch2.js"></script>
+    <script>
+        document.getElementById('nav-dot').style.cursor = 'pointer';
+        document.getElementById('nav-dot').addEventListener('click', function () {
+            var canvas = document.querySelector('#cd-canvas canvas');
+            if (!canvas) return;
+            var link = document.createElement('a');
+            link.download = 'my-cd.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        });
+
+        document.getElementById('save-gallery-btn').addEventListener('click', function () {
+            var canvas = document.querySelector('#cd-canvas canvas');
+            if (!canvas) return;
+            try {
+                var maxSize = 1400;
+                var scale = Math.min(1, maxSize / Math.max(canvas.width, canvas.height));
+                var small = document.createElement('canvas');
+                small.width  = Math.round(canvas.width  * scale);
+                small.height = Math.round(canvas.height * scale);
+                small.getContext('2d').drawImage(canvas, 0, 0, small.width, small.height);
+                var dataURL = small.toDataURL('image/png');
+                localStorage.setItem('pending_cd', dataURL);
+                location.href = 'register.html';
+            } catch (e) {
+                if (e.name === 'SecurityError') {
+                    alert('Không thể lưu ảnh. Hãy mở trang qua server (Live Server), không dùng file://');
+                } else if (e.name === 'QuotaExceededError') {
+                    alert('Bộ nhớ đầy! Vào Gallery và xóa bớt đĩa rồi thử lại.');
+                } else {
+                    alert('Lỗi khi lưu: ' + e.message);
+                }
+            }
+        });
+
+        document.querySelectorAll('.layout-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.layout-btn').forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                var mode = btn.id === 'layout-btn-1' ? 1 : btn.id === 'layout-btn-3' ? 3 : 2;
+                if (typeof setLayoutMode !== 'undefined') setLayoutMode(mode);
+            });
+        });
+
+        var label = document.getElementById('nav-label');
+        var overlay = document.getElementById('huong-dan-overlay');
+        label.addEventListener('click', function () { overlay.classList.toggle('show'); });
+        overlay.addEventListener('click', function (e) { if (e.target === overlay) overlay.classList.remove('show'); });
+
+        var bugPage = 0;
+        var totalBugPages = 7;
+
+        function updateBugPage() {
+            document.querySelectorAll('.bug-item').forEach(function (el) {
+                el.style.display = parseInt(el.dataset.page) === bugPage ? '' : 'none';
+            });
+            if (typeof bugImages !== 'undefined') {
+                document.querySelectorAll('.bug-item img').forEach(function (img, i) {
+                    var visible = img.closest('.bug-item').style.display !== 'none';
+                    if (visible) bugImages[i % 4] = img;
+                });
+            }
+        }
+
+        document.getElementById('bug-next').addEventListener('click', function () {
+            bugPage = (bugPage + 1) % totalBugPages;
+            updateBugPage();
+        });
+
+        document.getElementById('bug-prev').addEventListener('click', function () {
+            bugPage = (bugPage + totalBugPages - 1) % totalBugPages;
+            updateBugPage();
+        });
+
+        var flowerPage = 0;
+        var totalFlowerPages = 2;
+
+        function updateFlowerPage() {
+            document.querySelectorAll('.flower-item').forEach(function (el) {
+                el.style.display = parseInt(el.dataset.page) === flowerPage ? '' : 'none';
+            });
+            if (typeof flowerImages !== 'undefined') {
+                document.querySelectorAll('.flower-item img').forEach(function (img, i) {
+                    var visible = img.closest('.flower-item').style.display !== 'none';
+                    if (visible) flowerImages[i % 4] = img;
+                });
+            }
+        }
+
+        document.getElementById('flower-next').addEventListener('click', function () {
+            flowerPage = (flowerPage + 1) % totalFlowerPages;
+            updateFlowerPage();
+        });
+
+        document.getElementById('flower-prev').addEventListener('click', function () {
+            flowerPage = (flowerPage + totalFlowerPages - 1) % totalFlowerPages;
+            updateFlowerPage();
+        });
+
+        (function () {
+            var audio = document.getElementById('bg-music');
+            var btn = document.getElementById('music-btn');
+            var playing = false;
+            var wasPaused = sessionStorage.getItem('music_paused') === 'true';
+            audio.currentTime = parseFloat(sessionStorage.getItem('music_time') || '0');
+
+            window.addEventListener('beforeunload', function () {
+                sessionStorage.setItem('music_time', audio.currentTime);
+                sessionStorage.setItem('music_paused', audio.paused ? 'true' : 'false');
+            });
+
+            function startMusic() {
+                audio.play().then(function () { playing = true; btn.classList.add('playing'); }).catch(function () {});
+            }
+
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (playing) { audio.pause(); playing = false; btn.classList.remove('playing'); }
+                else { startMusic(); }
+            });
+
+            if (!wasPaused) {
+                startMusic();
+                if (!playing) {
+                    document.addEventListener('click', function onFirst() {
+                        if (!playing) startMusic();
+                        document.removeEventListener('click', onFirst);
+                    }, { once: true });
+                }
+            }
+        })();
+    </script>
+
+    <style>
+        .bo-trail {
+            position: fixed;
+            width: 36px;
+            height: 36px;
+            pointer-events: none;
+            z-index: 9997;
+            animation: bo-trail-fade 2s ease-out forwards;
+        }
+        @keyframes bo-trail-fade {
+            0%   { opacity: 0.9;  transform: rotate(var(--rot)) scale(1); }
+            60%  { opacity: 0.6;  transform: rotate(var(--rot)) scale(0.7); }
+            100% { opacity: 0;    transform: rotate(var(--rot)) scale(0.1); }
+        }
+    </style>
+    <script>
+        (function () {
+            var trailImgs = [
+                'bo-1/bọ-1.png','bo-1/bọ-2.png','bo-1/bọ-3.png','bo-1/bọ-4.png',
+                'bo-1/bọ-2-1.png','bo-1/bọ-2-2.png','bo-1/bọ-2-3.png','bo-1/bọ-2-4.png',
+                'bo-1/bọ-3-1.png','bo-1/bọ-3-2.png','bo-1/bọ-3-3.png','bo-1/bọ-3-4.png',
+                'bo-1/bọ-4-1.png','bo-1/bọ-4-2.png','bo-1/bọ-4-3.png','bo-1/bọ-4-4.png',
+                'bo-1/bọ-5-1.png','bo-1/bọ-5-2.png','bo-1/bọ-5-3.png','bo-1/bọ-5-4.png',
+                'bo-1/bọ-6-1.png','bo-1/bọ-6-2.png','bo-1/bọ-6-3.png','bo-1/bọ-6-4.png',
+                'bo-1/bọ-7-1.png','bo-1/bọ-7-2.png','bo-1/bọ-7-3.png','bo-1/bọ-7-4.png'
+            ];
+            var lastX = 0, lastY = 0;
+            document.addEventListener('mousemove', function (e) {
+                var dx = e.clientX - lastX, dy = e.clientY - lastY;
+                if (dx * dx + dy * dy < 150) return;
+                lastX = e.clientX; lastY = e.clientY;
+                var img = document.createElement('img');
+                img.src = trailImgs[Math.floor(Math.random() * trailImgs.length)];
+                img.className = 'bo-trail';
+                img.style.left = (e.clientX - 18) + 'px';
+                img.style.top  = (e.clientY - 18) + 'px';
+                img.style.setProperty('--rot', Math.floor(Math.random() * 360) + 'deg');
+                document.body.appendChild(img);
+                img.addEventListener('animationend', function () { img.remove(); });
+            });
+        })();
+    </script>
+</body>
+</html>

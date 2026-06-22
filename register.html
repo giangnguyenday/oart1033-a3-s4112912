@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hãng Đĩa Con Bọ</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="bo-1/bọ-1.png">
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+
+        <a href="index.html" class="nav-cell" id="nav-home">Trang Chủ</a>
+        <a href="custom.html" class="nav-cell" id="nav-cd">CD</a>
+        <a href="register.html" class="nav-cell" id="nav-register">Đăng Ký</a>
+        <a href="gallery.html" class="nav-cell" id="nav-gallery">Gallery</a>
+        <div class="nav-cell" id="nav-right"></div>
+
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+    </nav>
+
+    <div id="banner-top" class="banner">
+        <div class="banner-track">
+            <img src="assets/banner.png">
+            <img src="assets/banner.png">
+        </div>
+    </div>
+
+    <div id="banner-bot" class="banner">
+        <div class="banner-track reverse">
+            <img src="assets/banner.png">
+            <img src="assets/banner.png">
+        </div>
+    </div>
+
+    <div id="main">
+
+        <div id="form-panel">
+            <div id="register-box">
+                <h2>Đăng Kí Chủ Sở Hữu Đĩa Bọ</h2>
+                <div class="field">
+                    <label>Chủ sở hữu:</label>
+                    <input id="inp-owner" type="text" placeholder="Tên của bạn...">
+                </div>
+                <div class="field">
+                    <label>Spotify:</label>
+                    <input id="inp-spotify" type="text" placeholder="Link bài hát Spotify...">
+                </div>
+                <button id="submit-btn">Lưu vào Gallery</button>
+            </div>
+        </div>
+
+        <div id="preview-panel">
+            <img id="preview-img" src="" alt="CD preview" style="display:none">
+        </div>
+
+    </div>
+
+    <footer id="footer">
+        <button id="music-btn" title="Nhạc nền"><img src="music-btn/music-btn.png" alt="music"></button>
+        <span id="footer-text">Lưu Ý: Sản Phẩm không có giá trị thương mại. Tất cả phục vụ mục đích mang lại niềm vui cho Quý Khách!</span>
+        <button id="footer-btn" onclick="location.href='custom.html'">&#8592;</button>
+    </footer>
+
+    <audio id="bg-music" src="music/cangacmuahe.wav" loop></audio>
+    <audio id="click-sound" src="music/clicksound.wav"></audio>
+
+    <script>
+        var pendingCD = localStorage.getItem('pending_cd');
+        if (pendingCD) {
+            document.getElementById('preview-img').src = pendingCD;
+            document.getElementById('preview-img').style.display = 'block';
+        }
+
+        document.getElementById('submit-btn').addEventListener('click', function () {
+            if (!pendingCD) { alert('Hãy tạo đĩa CD trước tại trang CD!'); return; }
+            var owner   = document.getElementById('inp-owner').value.trim() || 'Ẩn Danh';
+            var spotify = document.getElementById('inp-spotify').value.trim();
+
+            var entry = {
+                dataURL:  pendingCD,
+                name:     owner,
+                spotify:  spotify,
+                date:     new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+            };
+
+            function trySave() {
+                var gallery = JSON.parse(localStorage.getItem('cd_gallery') || '[]');
+                gallery.unshift(entry);
+                try {
+                    localStorage.setItem('cd_gallery', JSON.stringify(gallery));
+                    localStorage.removeItem('pending_cd');
+                    location.href = 'gallery.html';
+                } catch (e) {
+                    if (e.name === 'QuotaExceededError' && gallery.length > 1) {
+                        gallery.pop();
+                        gallery[0] = entry;
+                        try {
+                            localStorage.setItem('cd_gallery', JSON.stringify(gallery));
+                            localStorage.removeItem('pending_cd');
+                            location.href = 'gallery.html';
+                        } catch (e2) {
+                            alert('Bộ nhớ đầy! Vào Gallery và xóa bớt đĩa rồi thử lại.');
+                        }
+                    } else {
+                        alert('Không thể lưu: ' + e.message);
+                    }
+                }
+            }
+            trySave();
+        });
+
+        var clickSnd = document.getElementById('click-sound');
+        document.addEventListener('mousedown', function () {
+            var s = clickSnd.cloneNode(); s.volume = 0.5; s.play();
+        });
+
+        (function () {
+            var audio = document.getElementById('bg-music');
+            var btn = document.getElementById('music-btn');
+            var playing = false;
+            var wasPaused = sessionStorage.getItem('music_paused') === 'true';
+            audio.currentTime = parseFloat(sessionStorage.getItem('music_time') || '0');
+
+            window.addEventListener('beforeunload', function () {
+                sessionStorage.setItem('music_time', audio.currentTime);
+                sessionStorage.setItem('music_paused', audio.paused ? 'true' : 'false');
+            });
+
+            function startMusic() {
+                audio.play().then(function () { playing = true; btn.classList.add('playing'); }).catch(function () {});
+            }
+
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (playing) { audio.pause(); playing = false; btn.classList.remove('playing'); }
+                else { startMusic(); }
+            });
+
+            if (!wasPaused) {
+                startMusic();
+                if (!playing) {
+                    document.addEventListener('click', function onFirst() {
+                        if (!playing) startMusic();
+                        document.removeEventListener('click', onFirst);
+                    }, { once: true });
+                }
+            }
+        })();
+    </script>
+
+    <style>
+        .bo-trail {
+            position: fixed;
+            width: 36px;
+            height: 36px;
+            pointer-events: none;
+            z-index: 9997;
+            animation: bo-trail-fade 2s ease-out forwards;
+        }
+        @keyframes bo-trail-fade {
+            0%   { opacity: 0.9;  transform: rotate(var(--rot)) scale(1); }
+            60%  { opacity: 0.6;  transform: rotate(var(--rot)) scale(0.7); }
+            100% { opacity: 0;    transform: rotate(var(--rot)) scale(0.1); }
+        }
+    </style>
+    <script>
+        (function () {
+            var trailImgs = [
+                'bo-1/bọ-1.png','bo-1/bọ-2.png','bo-1/bọ-3.png','bo-1/bọ-4.png',
+                'bo-1/bọ-2-1.png','bo-1/bọ-2-2.png','bo-1/bọ-2-3.png','bo-1/bọ-2-4.png',
+                'bo-1/bọ-3-1.png','bo-1/bọ-3-2.png','bo-1/bọ-3-3.png','bo-1/bọ-3-4.png',
+                'bo-1/bọ-4-1.png','bo-1/bọ-4-2.png','bo-1/bọ-4-3.png','bo-1/bọ-4-4.png',
+                'bo-1/bọ-5-1.png','bo-1/bọ-5-2.png','bo-1/bọ-5-3.png','bo-1/bọ-5-4.png'
+            ];
+            var lastX = 0, lastY = 0;
+            document.addEventListener('mousemove', function (e) {
+                var dx = e.clientX - lastX, dy = e.clientY - lastY;
+                if (dx * dx + dy * dy < 150) return;
+                lastX = e.clientX; lastY = e.clientY;
+                var img = document.createElement('img');
+                img.src = trailImgs[Math.floor(Math.random() * trailImgs.length)];
+                img.className = 'bo-trail';
+                img.style.left = (e.clientX - 18) + 'px';
+                img.style.top  = (e.clientY - 18) + 'px';
+                img.style.setProperty('--rot', Math.floor(Math.random() * 360) + 'deg');
+                document.body.appendChild(img);
+                img.addEventListener('animationend', function () { img.remove(); });
+            });
+        })();
+    </script>
+</body>
+</html>

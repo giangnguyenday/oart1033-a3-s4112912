@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hãng Đĩa Con Bọ</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="bo-1/bọ-1.png">
+    <link rel="stylesheet" href="gallery.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&display=swap" rel="stylesheet">
+    <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+
+        <a href="index.html" class="nav-cell" id="nav-home">Trang Chủ</a>
+        <a href="custom.html" class="nav-cell" id="nav-cd">CD</a>
+        <a href="register.html" class="nav-cell" id="nav-register">Đăng Ký</a>
+        <a href="gallery.html" class="nav-cell" id="nav-gallery-link">Gallery</a>
+        <div class="nav-cell" id="nav-right"></div>
+
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+        <div class="nav-cell"></div>
+    </nav>
+
+    <div id="banner-top" class="banner">
+        <div class="banner-track">
+            <img src="assets/banner.png">
+            <img src="assets/banner.png">
+        </div>
+    </div>
+
+    <div id="banner-bot" class="banner">
+        <div class="banner-track reverse">
+            <img src="assets/banner.png">
+            <img src="assets/banner.png">
+        </div>
+    </div>
+
+    <div id="main">
+
+        <div id="grid-panel">
+            <div id="cd-grid">
+                <p id="empty-msg">Chưa có đĩa nào được lưu.<br>Hãy tạo và lưu đĩa CD của bạn!</p>
+            </div>
+        </div>
+
+        <div id="divider"></div>
+
+        <div id="preview-panel">
+            <div id="preview-date"></div>
+            <img id="preview-img" src="" alt="CD preview">
+            <div id="preview-name"></div>
+            <iframe id="spotify-player" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" src="" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+            <p id="preview-placeholder">Chọn một đĩa để xem</p>
+        </div>
+
+    </div>
+
+    <footer id="footer">
+        <button id="music-btn" title="Nhạc nền"><img src="music-btn/music-btn.png" alt="music"></button>
+        <span id="footer-text">Lưu Ý: Sản Phẩm không có giá trị thương mại. Tất cả phục vụ mục đích mang lại niềm vui cho Quý Khách!</span>
+        <button id="footer-btn" onclick="location.href='custom.html'">&#8592;</button>
+    </footer>
+
+    <audio id="bg-music" src="music/cangacmuahe.wav" loop></audio>
+    <audio id="click-sound" src="music/clicksound.wav"></audio>
+    <script>
+        (function () {
+            var img = document.getElementById('preview-img');
+            var angle = 0;
+            var velocity = 0;
+            var isDragging = false;
+            var lastMouseAngle = 0;
+            var lastTime = 0;
+            var animId = null;
+            var autoSpin = false;
+            var jsControlled = false;
+
+            function getMouseAngle(e) {
+                var rect = img.getBoundingClientRect();
+                var cx = rect.left + rect.width / 2;
+                var cy = rect.top + rect.height / 2;
+                return Math.atan2(e.clientY - cy, e.clientX - cx) * (180 / Math.PI);
+            }
+
+            function getCurrentAngle() {
+                var matrix = window.getComputedStyle(img).transform;
+                if (!matrix || matrix === 'none') return 0;
+                var m = matrix.match(/matrix\((.+)\)/);
+                if (!m) return 0;
+                var p = m[1].split(',');
+                return Math.atan2(parseFloat(p[1]), parseFloat(p[0])) * (180 / Math.PI);
+            }
+
+            function takeControl() {
+                if (!jsControlled) {
+                    angle = getCurrentAngle();
+                    jsControlled = true;
+                    img.style.animation = 'none';
+                    img.style.transform = 'rotate(' + angle + 'deg)';
+                }
+            }
+
+            function tick() {
+                if (isDragging) { animId = null; return; }
+                if (autoSpin && Math.abs(velocity) < 0.5) velocity = 0.5;
+                velocity *= 0.985;
+                angle += velocity;
+                img.style.transform = 'rotate(' + angle + 'deg)';
+                if (Math.abs(velocity) > 0.01 || autoSpin) {
+                    animId = requestAnimationFrame(tick);
+                } else {
+                    animId = null;
+                }
+            }
+
+            function startTick() {
+                if (!animId) animId = requestAnimationFrame(tick);
+            }
+
+            new MutationObserver(function (mutations) {
+                mutations.forEach(function (m) {
+                    if (m.attributeName === 'class') {
+                        autoSpin = img.classList.contains('spinning');
+                        if (autoSpin) { takeControl(); if (velocity < 0.5) velocity = 0.5; startTick(); }
+                    }
+                });
+            }).observe(img, { attributes: true });
+
+            img.addEventListener('mousedown', function (e) {
+                if (img.style.display === 'none') return;
+                takeControl();
+                isDragging = true;
+                lastMouseAngle = getMouseAngle(e);
+                lastTime = performance.now();
+                velocity = 0;
+                if (animId) { cancelAnimationFrame(animId); animId = null; }
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', function (e) {
+                if (!isDragging) return;
+                var now = performance.now();
+                var dt = now - lastTime;
+                var a = getMouseAngle(e);
+                var delta = a - lastMouseAngle;
+                if (delta > 180) delta -= 360;
+                if (delta < -180) delta += 360;
+                angle += delta;
+                velocity = dt > 0 ? (delta / dt) * 16 : 0;
+                lastMouseAngle = a;
+                lastTime = now;
+                img.style.transform = 'rotate(' + angle + 'deg)';
+            });
+
+            document.addEventListener('mouseup', function () {
+                if (!isDragging) return;
+                isDragging = false;
+                startTick();
+            });
+        })();
+    </script>
+
+    <script>
+        var clickSnd = document.getElementById('click-sound');
+        document.addEventListener('mousedown', function () {
+            var s = clickSnd.cloneNode();
+            s.volume = 0.5;
+            s.play();
+        });
+    </script>
+
+    <script>
+        var gallery = JSON.parse(localStorage.getItem('cd_gallery') || '[]');
+        var grid = document.getElementById('cd-grid');
+        var previewImg = document.getElementById('preview-img');
+        var previewName = document.getElementById('preview-name');
+        var previewDate = document.getElementById('preview-date');
+        var previewPlaceholder = document.getElementById('preview-placeholder');
+
+        var embedController = null;
+        var pendingUri = null;
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '';
+            var parts = dateStr.split('/');
+            if (parts.length === 3) {
+                var d = new Date(parts[2], parts[1] - 1, parts[0]);
+                return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+            }
+            return dateStr;
+        }
+
+        function toSpotifyUri(url) {
+            var m = url.match(/spotify\.com\/(track|album|playlist)\/([a-zA-Z0-9]+)/);
+            if (!m) return null;
+            return 'spotify:' + m[1] + ':' + m[2];
+        }
+
+        function playUri(uri) {
+            if (!uri) return;
+            if (embedController) {
+                embedController.loadUri(uri);
+                embedController.play();
+            } else {
+                pendingUri = uri;
+            }
+        }
+
+        window.onSpotifyIframeApiReady = function (IFrameAPI) {
+            var el = document.getElementById('spotify-player');
+            IFrameAPI.createController(el, { width: '1', height: '1', uri: '' }, function (controller) {
+                embedController = controller;
+                controller.addListener('playback_update', function (e) {
+                    if (!e.data.isPaused) {
+                        previewImg.classList.add('spinning');
+                    } else {
+                        previewImg.classList.remove('spinning');
+                    }
+                });
+                if (pendingUri) { controller.loadUri(pendingUri); controller.play(); pendingUri = null; }
+            });
+        };
+
+        if (gallery.length > 0) {
+            document.getElementById('empty-msg').remove();
+
+            gallery.forEach(function (item, i) {
+                var thumb = document.createElement('div');
+                thumb.className = 'cd-thumb';
+
+                var img = document.createElement('img');
+                img.src = item.dataURL;
+                img.alt = item.name;
+                thumb.appendChild(img);
+
+                thumb.addEventListener('click', function () {
+                    document.querySelectorAll('.cd-thumb').forEach(function (t) { t.classList.remove('active'); });
+                    thumb.classList.add('active');
+                    previewImg.src = item.dataURL;
+                    previewImg.style.display = 'block';
+                    previewName.textContent = 'Chủ Sở Hữu Đĩa Bọ: ' + item.name;
+                    previewName.style.display = 'block';
+                    previewDate.textContent = formatDate(item.date);
+                    previewDate.style.display = item.date ? 'block' : 'none';
+                    previewPlaceholder.style.display = 'none';
+                    playUri(item.spotify ? toSpotifyUri(item.spotify) : null);
+                });
+
+                grid.appendChild(thumb);
+            });
+
+            grid.querySelector('.cd-thumb').click();
+        }
+
+        (function () {
+            var audio = document.getElementById('bg-music');
+            var btn = document.getElementById('music-btn');
+            var playing = false;
+            var wasPaused = sessionStorage.getItem('music_paused') === 'true';
+            audio.currentTime = parseFloat(sessionStorage.getItem('music_time') || '0');
+
+            window.addEventListener('beforeunload', function () {
+                sessionStorage.setItem('music_time', audio.currentTime);
+                sessionStorage.setItem('music_paused', audio.paused ? 'true' : 'false');
+            });
+
+            function startMusic() {
+                audio.play().then(function () { playing = true; btn.classList.add('playing'); }).catch(function () {});
+            }
+
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (playing) { audio.pause(); playing = false; btn.classList.remove('playing'); }
+                else { startMusic(); }
+            });
+
+            sessionStorage.setItem('music_paused', 'true');
+        })();
+    </script>
+
+    <style>
+        .bo-trail {
+            position: fixed;
+            width: 36px;
+            height: 36px;
+            pointer-events: none;
+            z-index: 9997;
+            animation: bo-trail-fade 2s ease-out forwards;
+        }
+        @keyframes bo-trail-fade {
+            0%   { opacity: 0.9;  transform: rotate(var(--rot)) scale(1); }
+            60%  { opacity: 0.6;  transform: rotate(var(--rot)) scale(0.7); }
+            100% { opacity: 0;    transform: rotate(var(--rot)) scale(0.1); }
+        }
+    </style>
+    <script>
+        (function () {
+            var trailImgs = [
+                'bo-1/bọ-1.png','bo-1/bọ-2.png','bo-1/bọ-3.png','bo-1/bọ-4.png',
+                'bo-1/bọ-2-1.png','bo-1/bọ-2-2.png','bo-1/bọ-2-3.png','bo-1/bọ-2-4.png',
+                'bo-1/bọ-3-1.png','bo-1/bọ-3-2.png','bo-1/bọ-3-3.png','bo-1/bọ-3-4.png',
+                'bo-1/bọ-4-1.png','bo-1/bọ-4-2.png','bo-1/bọ-4-3.png','bo-1/bọ-4-4.png',
+                'bo-1/bọ-5-1.png','bo-1/bọ-5-2.png','bo-1/bọ-5-3.png','bo-1/bọ-5-4.png',
+                'bo-1/bọ-6-1.png','bo-1/bọ-6-2.png','bo-1/bọ-6-3.png','bo-1/bọ-6-4.png',
+                'bo-1/bọ-7-1.png','bo-1/bọ-7-2.png','bo-1/bọ-7-3.png','bo-1/bọ-7-4.png'
+            ];
+            var lastX = 0, lastY = 0;
+            document.addEventListener('mousemove', function (e) {
+                var dx = e.clientX - lastX, dy = e.clientY - lastY;
+                if (dx * dx + dy * dy < 150) return;
+                lastX = e.clientX; lastY = e.clientY;
+                var img = document.createElement('img');
+                img.src = trailImgs[Math.floor(Math.random() * trailImgs.length)];
+                img.className = 'bo-trail';
+                img.style.left = (e.clientX - 18) + 'px';
+                img.style.top  = (e.clientY - 18) + 'px';
+                img.style.setProperty('--rot', Math.floor(Math.random() * 360) + 'deg');
+                document.body.appendChild(img);
+                img.addEventListener('animationend', function () { img.remove(); });
+            });
+        })();
+    </script>
+</body>
+</html>
